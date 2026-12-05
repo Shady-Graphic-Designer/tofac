@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="محاكاة الاختبار التجريبي الشامل TOFAS - منصة QUREO في أساسيات JavaScript (المستوى الأول) بإشراف مستر محمد إبراهيم الكاشف.">
+    <title>بوابة SPRIX | الاختبار التجريبي TOFAS - منصة QUREO</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f294a'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='800' font-size='22'%3EJS%3C/text%3E%3C/svg%3E">
+    <!-- تحميل مكتبة Tailwind CSS للتصميم المتجاوب -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خطوط عربية وبرمجية احترافية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        if (typeof tailwind !== 'undefined') {
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['Cairo', 'sans-serif'],
+                            mono: ['Fira Code', 'monospace'],
+                        },
+                        colors: {
+                            sprix: {
+                                navy: '#0f294a',
+                                blue: '#1a4b8c',
+                                accent: '#0070c0',
+                                light: '#f0f5fa',
+                                border: '#d1dfee',
+                                green: '#16a34a',
+                                orange: '#ea580c'
+                            }
+                        }
+                    }
+                }
+            };
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f3f6fa;
+            color: #1e293b;
+        }
+        .code-block {
+            font-family: 'Fira Code', monospace;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+        }
+        /* إخفاء بصري متاح لقارئات الشاشة */
+        .visually-hidden:where(:not(:focus-within, :active)) {
+            position: absolute !important;
+            clip-path: inset(50%) !important;
+            overflow: hidden !important;
+            width: 1px !important;
+            height: 1px !important;
+            margin: -1px !important;
+            padding: 0 !important;
+            border: 0 !important;
+            white-space: nowrap !important;
+        }
+        /* وضوح مؤشر التركيز بلوحة المفاتيح */
+        :where(a:any-link, button, input):focus-visible {
+            outline: 3px solid #0070c0;
+            outline-offset: 2px;
+        }
+        /* تنسيق النوافذ المنبثقة الأصلية dialog */
+        dialog {
+            margin: auto;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            max-width: 28rem;
+            width: calc(100% - 2rem);
+        }
+        dialog:modal {
+            overscroll-behavior: contain;
+        }
+        dialog::backdrop {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            overflow: hidden;
+            overscroll-behavior: contain;
+        }
+        /* تنسيق شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 9999px;
+        }
+        /* تنسيق الطباعة للتقارير */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background: white !important;
+            }
+            .overflow-x-auto {
+                overflow: visible !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- الشريط العلوي الرسمي المحاكي لمنصة SPRIX / TOFAS -->
+    <header class="bg-sprix-navy text-white shadow-md sticky top-0 z-40 no-print">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- الشعار والعنوان -->
+            <div class="flex items-center gap-3">
+                <div class="bg-white text-sprix-navy font-extrabold px-3 py-1 rounded-lg tracking-wider text-lg shadow-sm flex items-center gap-1.5">
+                    <span class="text-sprix-accent">SPRIX</span>
+                    <span class="text-xs bg-sprix-navy text-white px-1.5 py-0.5 rounded">TOFAS</span>
+                </div>
+                <div>
+                    <h1 class="font-bold text-sm sm:text-base leading-tight">الاختبار التجريبي الشامل - JavaScript (المستوى 1)</h1>
+                    <p class="text-xs text-blue-200">إعداد: <span class="font-bold text-white">مستر محمد إبراهيم الكاشف</span> | معلم البرمجة والذكاء الاصطناعي (<span dir="ltr" class="font-mono text-emerald-300">01022734837</span>)</p>
+                </div>
+            </div>
+
+            <!-- أدوات التحكم والمؤقت -->
+            <div class="flex items-center gap-2 sm:gap-4">
+                <!-- مؤقت الاختبار الكلي (70 دقيقة) -->
+                <div id="timer-container" class="hidden items-center gap-2 bg-slate-800/90 border border-slate-600 px-3 py-1.5 rounded-lg">
+                    <div class="text-right">
+                        <span class="block text-[10px] text-blue-200 leading-none">الوقت المتبقي للاختبار</span>
+                        <span id="exam-timer" class="font-mono font-bold text-base sm:text-lg text-emerald-400">70:00</span>
+                    </div>
+                    <svg class="w-5 h-5 text-blue-300 animate-pulse" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+
+                <!-- زر لوحة المعلم -->
+                <button type="button" id="btn-open-teacher" class="bg-blue-700 hover:bg-blue-600 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-lg border border-blue-500 transition flex items-center gap-1.5 shadow-sm">
+                    <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    <span>تقارير المعلم</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- حاوية التنبيهات المخصصة (بديل alert) -->
+    <div id="toast-container" role="status" aria-live="polite" class="fixed bottom-4 left-4 z-50 flex flex-col gap-2 max-w-sm no-print"></div>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-6 py-6">
+
+        <!-- 1. شاشة تسجيل دخول الطالب -->
+        <section id="view-login" class="max-w-xl mx-auto bg-white rounded-2xl shadow-lg border border-sprix-border overflow-hidden mt-4">
+            <div class="bg-gradient-to-l from-sprix-navy to-sprix-blue p-6 text-white text-center">
+                <div class="inline-block bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold mb-2">
+                    محاكاة الاختبار الرسمي - QUREO / TOFAS
+                </div>
+                <h2 class="text-2xl font-extrabold mb-1">بوابة دخول الطلاب للاختبار</h2>
+                <p class="text-sm text-blue-100">أدخل بياناتك بدقة ليتم تسجيل درجتك وتقريرك لدى المعلم</p>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-5">
+                <!-- بطاقة بيانات المعلم المُميزة -->
+                <div class="bg-gradient-to-l from-slate-900 to-sprix-navy text-white rounded-xl p-4 shadow-md border border-blue-800/60 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-xl bg-sprix-accent/30 border border-blue-400/40 flex items-center justify-center flex-shrink-0 text-blue-200">
+                            <svg class="w-7 h-7" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="block text-[11px] text-blue-300 font-semibold">إعداد وإشراف</span>
+                            <h3 class="text-base sm:text-lg font-extrabold text-white leading-snug">مستر محمد إبراهيم الكاشف</h3>
+                            <p class="text-xs text-blue-200">معلم البرمجة والذكاء الاصطناعي</p>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/201022734837" target="_blank" rel="noopener noreferrer" aria-label="تواصل واتساب على رقم 01022734837" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg flex items-center gap-1.5 shadow-sm transition">
+                        <svg class="w-4 h-4" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                        </svg>
+                        <span dir="ltr" class="font-mono">01022734837</span>
+                    </a>
+                </div>
+
+                <!-- تعليمات الاختبار -->
+                <div class="bg-sprix-light border border-sprix-border rounded-xl p-4 text-sm space-y-2 text-slate-700">
+                    <h3 class="font-bold text-sprix-navy flex items-center gap-1.5">
+                        <svg class="w-5 h-5 text-sprix-accent" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span>تعليمات نظام الاختبار:</span>
+                    </h3>
+                    <ul class="list-disc list-inside space-y-1 text-xs sm:text-sm">
+                        <li>يتكون الاختبار من <strong>35 سؤالاً</strong> في أساسيات البرمجة بلغة JavaScript.</li>
+                        <li>الزمن الكلي المخصص للاختبار هو <strong>70 دقيقة (70:00)</strong>، ويمكنك التنقل بحرية بين جميع الأسئلة ومراجعة إجاباتك وتعديلها قبل انتهاء الوقت.</li>
+                        <li>انتبه جيداً للأقواس وعلامات المقارنة (<code class="code-block bg-white px-1 rounded text-red-600">==</code>) وأوامر الطباعة (<code class="code-block bg-white px-1 rounded text-blue-700">console.log</code>).</li>
+                        <li>عند انتهاء الوقت الكلي أو الضغط على زر التسليم، تُحفظ درجتك وتفاصيل أخطائك وتظهر مباشرة في التقرير.</li>
+                    </ul>
+                </div>
+
+                <!-- حقول إدخال بيانات الطالب -->
+                <form id="login-form" class="space-y-4" novalidate>
+                    <div>
+                        <label for="student-name" class="block text-sm font-bold text-slate-700 mb-1">اسم الطالب (ثلاثي على الأقل) <span class="text-red-500">*</span></label>
+                        <input type="text" id="student-name" name="studentName" autocomplete="name" required minlength="3" placeholder="مثال: أحمد محمد محمود" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-sprix-accent focus:ring-2 focus:ring-blue-200 outline-none transition text-sm">
+                    </div>
+
+                    <div>
+                        <label for="student-group" class="block text-sm font-bold text-slate-700 mb-1">الصف / المجموعة <span class="text-red-500">*</span></label>
+                        <input type="text" id="student-group" name="studentGroup" required placeholder="مثال: الصف الأول الثانوي - مجموعة أ" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-sprix-accent focus:ring-2 focus:ring-blue-200 outline-none transition text-sm">
+                    </div>
+
+                    <button type="submit" id="btn-start-exam" class="w-full bg-sprix-accent hover:bg-sprix-blue text-white font-bold py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition transform active:scale-[0.99] flex items-center justify-center gap-2 text-base">
+                        <span>بدء الاختبار الآن</span>
+                        <svg class="w-5 h-5" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </button>
+                </form>
+
+                <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                    <span id="connection-status" class="flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                        جاري التهيئة...
+                    </span>
+                    <button type="button" id="btn-copy-link" class="text-sprix-accent hover:underline font-semibold flex items-center gap-1">
+                        <svg class="w-3.5 h-3.5" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                        </svg>
+                        <span>نسخ رابط الاختبار للطلاب</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. شاشة أداء الاختبار (محاكاة واجهة TOFAS الأصلية) -->
+        <section id="view-exam" class="hidden">
+            <!-- شريط معلومات الطالب والتقدم -->
+            <div class="bg-white rounded-xl border border-sprix-border p-3 sm:px-5 mb-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+                <div class="flex items-center gap-3">
+                    <span class="bg-sprix-light text-sprix-navy font-bold px-3 py-1 rounded-lg text-xs sm:text-sm border border-sprix-border">
+                        الطالب: <span id="display-student-name" class="text-sprix-accent"></span>
+                    </span>
+                    <span class="hidden sm:inline-block bg-slate-100 text-slate-700 font-semibold px-3 py-1 rounded-lg text-xs">
+                        <span id="display-student-group"></span>
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <span class="text-xs sm:text-sm font-bold text-slate-600">
+                        السؤال <span id="current-q-num" class="text-sprix-accent text-base">1</span> من <span id="total-q-num">35</span>
+                    </span>
+                    <button type="button" id="btn-finish-exam" class="bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold px-4 py-1.5 rounded-lg shadow-sm transition">
+                        إنهاء الاختبار وتسليم الإجابات
+                    </button>
+                </div>
+            </div>
+
+            <!-- التخطيط الشبكي: منطقة السؤال + قائمة الأسئلة الجانبية -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+                <!-- منطقة السؤال والخيارات (9 أعمدة) -->
+                <div class="lg:col-span-9 bg-white rounded-2xl border border-sprix-border shadow-sm overflow-hidden">
+                    <!-- رأس بطاقة السؤال -->
+                    <div class="bg-sprix-light border-b border-sprix-border px-5 py-3 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="bg-sprix-navy text-white font-bold w-8 h-8 rounded-lg flex items-center justify-center text-sm" id="q-badge-num">1</span>
+                            <span class="text-xs sm:text-sm font-bold text-sprix-navy">اختر الإجابة الأنسب لكل سؤال</span>
+                        </div>
+                        <button type="button" id="btn-flag" aria-pressed="false" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-amber-50 text-slate-600 flex items-center gap-1 transition">
+                            <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"></path>
+                            </svg>
+                            <span>تمييز للمراجعة</span>
+                        </button>
+                    </div>
+
+                    <!-- نص السؤال وصندوق المخرجات أو الكود -->
+                    <div class="p-5 sm:p-6">
+                        <h2 id="question-prompt" class="text-base sm:text-lg font-bold text-slate-800 mb-3"></h2>
+
+                        <!-- صندوق العرض الخاص بالسؤال (إما مخرجات مطلوبة أو كود للتتبع) -->
+                        <div id="question-stimulus-box" class="mb-6"></div>
+
+                        <!-- شبكة الاختيارات الأربعة (1 - 2 - 3 - 4) -->
+                        <div id="options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                    </div>
+
+                    <!-- أزرار التنقل السفلية -->
+                    <div class="bg-slate-50 border-t border-sprix-border px-5 py-4 flex items-center justify-between">
+                        <button type="button" id="btn-prev" class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-bold text-sm flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed transition">
+                            <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                            <span>السابق</span>
+                        </button>
+
+                        <div class="text-xs text-slate-500 hidden sm:block">
+                            يمكنك التنقل بحرية ومراجعة جميع الأسئلة قبل انتهاء الوقت
+                        </div>
+
+                        <button type="button" id="btn-next" class="px-6 py-2.5 rounded-xl bg-sprix-accent hover:bg-sprix-blue text-white font-bold text-sm flex items-center gap-2 shadow-sm transition">
+                            <span id="btn-next-text">التالي</span>
+                            <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- قائمة الأسئلة الجانبية (3 أعمدة) -->
+                <aside class="lg:col-span-3 bg-white rounded-2xl border border-sprix-border shadow-sm p-4">
+                    <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+                        <h3 class="font-bold text-sm text-sprix-navy">قائمة الأسئلة</h3>
+                        <span id="answered-counter" class="text-xs bg-blue-50 text-sprix-accent font-bold px-2 py-0.5 rounded-md">0 / 35</span>
+                    </div>
+
+                    <!-- دليل الألوان -->
+                    <div class="grid grid-cols-2 gap-1.5 text-[11px] text-slate-600 mb-3 bg-slate-50 p-2 rounded-lg">
+                        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-sprix-accent inline-block"></span> حالي</div>
+                        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> تمت الإجابة</div>
+                        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> للمراجعة</div>
+                        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> لم يُجب</div>
+                    </div>
+
+                    <!-- أزرار أرقام الأسئلة -->
+                    <div id="question-nav-grid" class="grid grid-cols-5 gap-1.5 max-h-[360px] overflow-y-auto p-0.5"></div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- 3. شاشة نتيجة الطالب وتقرير الأخطاء الفوري -->
+        <section id="view-student-result" class="hidden max-w-4xl mx-auto space-y-6">
+            <!-- بطاقة النتيجة النهائية -->
+            <div class="bg-white rounded-2xl border border-sprix-border shadow-md overflow-hidden">
+                <div class="bg-gradient-to-l from-sprix-navy to-sprix-blue p-6 text-white flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <span class="bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-bold px-3 py-1 rounded-full">تم تسليم الاختبار وحفظ النتيجة بنجاح</span>
+                        <h2 class="text-2xl font-extrabold mt-2" id="res-student-name"></h2>
+                        <p class="text-sm text-blue-200" id="res-student-group"></p>
+                        <p class="text-xs text-blue-100 mt-1.5 pt-1.5 border-t border-white/15">
+                            إشراف: <strong>مستر محمد إبراهيم الكاشف</strong> - معلم البرمجة والذكاء الاصطناعي | للتواصل: <a href="https://wa.me/201022734837" target="_blank" rel="noopener noreferrer" dir="ltr" class="font-mono underline text-emerald-300">01022734837</a>
+                        </p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 text-center min-w-[150px]">
+                        <span class="block text-xs text-blue-100">الدرجة النهائية</span>
+                        <span id="res-score-text" class="text-3xl font-extrabold text-white">0 / 35</span>
+                        <span id="res-percent-badge" class="inline-block mt-1 text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500 text-white">0%</span>
+                    </div>
+                </div>
+
+                <div class="p-5 sm:p-6 grid grid-cols-2 sm:grid-cols-4 gap-4 bg-slate-50 border-b border-sprix-border text-center">
+                    <div class="bg-white p-3 rounded-xl border border-slate-200">
+                        <span class="block text-xs text-slate-500">إجابات صحيحة</span>
+                        <span id="res-correct-count" class="text-xl font-extrabold text-emerald-600">0</span>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl border border-slate-200">
+                        <span class="block text-xs text-slate-500">إجابات خاطئة</span>
+                        <span id="res-wrong-count" class="text-xl font-extrabold text-red-600">0</span>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl border border-slate-200">
+                        <span class="block text-xs text-slate-500">الوقت المستغرق</span>
+                        <span id="res-time-taken" class="text-xl font-extrabold text-sprix-navy font-mono">00:00</span>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl border border-slate-200">
+                        <span class="block text-xs text-slate-500">التقدير العام</span>
+                        <span id="res-grade-label" class="text-lg font-extrabold text-sprix-accent">-</span>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-white flex flex-wrap items-center justify-between gap-3 no-print">
+                    <button type="button" id="btn-print-result" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm px-4 py-2 rounded-xl flex items-center gap-2 transition">
+                        <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                        </svg>
+                        <span>طباعة النتيجة / حفظ PDF</span>
+                    </button>
+                    <button type="button" id="btn-reset-login" class="bg-sprix-accent hover:bg-sprix-blue text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl transition">
+                        اختبار طالب جديد
+                    </button>
+                </div>
+            </div>
+
+            <!-- مراجعة تفصيلية للأسئلة والأخطاء -->
+            <div class="bg-white rounded-2xl border border-sprix-border shadow-sm p-5 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-200">
+                    <h3 class="text-lg font-extrabold text-sprix-navy">مراجعة الإجابات وشرح الكود التفصيلي</h3>
+                    <div class="flex gap-2 no-print">
+                        <button type="button" id="rev-filter-all" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-sprix-navy text-white">الكل (35)</button>
+                        <button type="button" id="rev-filter-wrong" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-red-50 text-red-700 border border-red-200">الأخطاء فقط</button>
+                    </div>
+                </div>
+                <div id="student-review-list" class="space-y-4"></div>
+            </div>
+        </section>
+
+        <!-- 4. لوحة تقارير المعلم (عرض مباشر لجميع الطلاب والأخطاء) -->
+        <section id="view-teacher-dashboard" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl border border-sprix-border shadow-sm p-5 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-200">
+                    <div>
+                        <span class="text-xs font-bold text-sprix-accent bg-blue-50 px-2.5 py-1 rounded-md">لوحة التحكم والمتابعة الحية</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-sprix-navy mt-1">تقارير نتائج وأخطاء الطلاب - TOFAS</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                            <strong>مستر محمد إبراهيم الكاشف</strong> — معلم البرمجة والذكاء الاصطناعي | واتساب وهاتف: <a href="https://wa.me/201022734837" target="_blank" rel="noopener noreferrer" dir="ltr" class="font-mono font-bold text-sprix-accent hover:underline">01022734837</a>
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 no-print">
+                        <button type="button" id="btn-export-csv" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl flex items-center gap-1.5 shadow-sm transition">
+                            <svg class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                            </svg>
+                            <span>تصدير ملف Excel (CSV)</span>
+                        </button>
+                        <button type="button" id="btn-print-teacher" class="bg-slate-700 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition">
+                            طباعة التقرير
+                        </button>
+                        <button type="button" id="btn-clear-reports" class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition">
+                            مسح السجل المحلي
+                        </button>
+                        <button type="button" id="btn-close-teacher" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition">
+                            عودة للاختبار
+                        </button>
+                    </div>
+                </div>
+
+                <!-- إحصائيات عامة للمعلم -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 my-5">
+                    <div class="bg-sprix-light border border-sprix-border p-4 rounded-xl">
+                        <span class="block text-xs text-slate-600">إجمالي الطلاب المختبرين</span>
+                        <span id="stat-total-students" class="text-2xl font-extrabold text-sprix-navy">0</span>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl">
+                        <span class="block text-xs text-emerald-700">متوسط الدرجات</span>
+                        <span id="stat-avg-score" class="text-2xl font-extrabold text-emerald-700">0%</span>
+                    </div>
+                    <div class="bg-blue-50 border border-blue-200 p-4 rounded-xl">
+                        <span class="block text-xs text-blue-700">أعلى درجة محققة</span>
+                        <span id="stat-max-score" class="text-2xl font-extrabold text-blue-700">0 / 35</span>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200 p-4 rounded-xl">
+                        <span class="block text-xs text-amber-700">أكثر سؤال أخطأ فيه الطلاب</span>
+                        <span id="stat-hardest-q" class="text-lg font-extrabold text-amber-800">-</span>
+                    </div>
+                </div>
+
+                <!-- جدول نتائج الطلاب -->
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full text-right text-sm">
+                        <caption class="visually-hidden">جدول درجات وأخطاء الطلاب في اختبار TOFAS</caption>
+                        <thead class="bg-sprix-navy text-white text-xs">
+                            <tr>
+                                <th scope="col" class="py-3 px-4">#</th>
+                                <th scope="col" class="py-3 px-4">اسم الطالب</th>
+                                <th scope="col" class="py-3 px-4">الصف / المجموعة</th>
+                                <th scope="col" class="py-3 px-4">الدرجة</th>
+                                <th scope="col" class="py-3 px-4">النسبة</th>
+                                <th scope="col" class="py-3 px-4">عدد الأخطاء</th>
+                                <th scope="col" class="py-3 px-4">الزمن</th>
+                                <th scope="col" class="py-3 px-4">التاريخ</th>
+                                <th scope="col" class="py-3 px-4 no-print">التفاصيل</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacher-students-tbody" class="divide-y divide-slate-200 bg-white">
+                            <tr>
+                                <td colspan="9" class="py-8 text-center text-slate-500">جاري تحميل سجلات الطلاب...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- لوحة فحص أخطاء طالب محدد -->
+            <div id="teacher-student-detail-panel" class="hidden bg-white rounded-2xl border-2 border-sprix-accent shadow-lg p-5 sm:p-6">
+                <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-200">
+                    <div>
+                        <h3 class="text-lg font-extrabold text-sprix-navy" id="detail-student-title">تقرير أخطاء الطالب</h3>
+                        <p class="text-xs text-slate-500" id="detail-student-meta"></p>
+                    </div>
+                    <button type="button" id="btn-close-detail" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg text-slate-700">
+                        إغلاق التفاصيل ✕
+                    </button>
+                </div>
+                <div id="detail-mistakes-container" class="space-y-4"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- نافذة تأكيد تسليم الاختبار (Native Dialog) -->
+    <dialog id="modal-finish-confirm" aria-labelledby="finish-modal-title" closedby="any">
+        <div class="bg-white rounded-2xl w-full p-6 shadow-2xl border border-slate-200">
+            <h1 id="finish-modal-title" class="text-lg font-extrabold text-sprix-navy mb-2">تأكيد إنهاء الاختبار</h1>
+            <p id="finish-modal-msg" class="text-sm text-slate-600 mb-5 leading-relaxed"></p>
+            <form method="dialog" class="flex items-center justify-end gap-3">
+                <button type="submit" value="cancel" autofocus class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50">
+                    العودة للاختبار
+                </button>
+                <button type="button" id="btn-confirm-submit" class="px-5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-sm">
+                    نعم، تسليم النهائي
+                </button>
+            </form>
+        </div>
+    </dialog>
+
+    <!-- نافذة دخول المعلم برمز المرور (Native Dialog) -->
+    <dialog id="modal-teacher-pin" aria-labelledby="teacher-pin-title" closedby="any">
+        <div class="bg-white rounded-2xl w-full p-6 shadow-2xl border border-slate-200">
+            <h1 id="teacher-pin-title" class="text-lg font-extrabold text-sprix-navy mb-1">دخول لوحة تقارير المعلم</h1>
+            <p class="text-xs text-slate-500 mb-4">أدخل رمز المرور الخاص بالمعلم لعرض درجات وتقارير الطلاب.</p>
+            <form id="teacher-pin-form">
+                <label for="teacher-pin-input" class="block text-xs font-bold text-slate-700 mb-1.5">رمز المرور</label>
+                <input type="password" id="teacher-pin-input" autocomplete="off" autofocus placeholder="أدخل رمز المرور..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-sprix-accent outline-none text-center font-mono text-lg tracking-widest mb-4">
+                <div class="flex items-center justify-end gap-2">
+                    <button type="button" id="btn-cancel-pin" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50">إلغاء</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-sprix-navy hover:bg-sprix-blue text-white font-bold text-sm">دخول</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <!-- نافذة تأكيد مسح السجل المحلي (Native Dialog) -->
+    <dialog id="modal-clear-confirm" aria-labelledby="clear-modal-title" closedby="any">
+        <div class="bg-white rounded-2xl w-full p-6 shadow-2xl border border-slate-200">
+            <h1 id="clear-modal-title" class="text-lg font-extrabold text-sprix-navy mb-2">مسح السجل المحلي</h1>
+            <p class="text-sm text-slate-600 mb-5 leading-relaxed">هل أنت متأكد من مسح جميع نتائج الطلاب المحفوظة محلياً على هذا المتصفح؟ لا يمكن التراجع عن هذا الإجراء.</p>
+            <form method="dialog" class="flex items-center justify-end gap-3">
+                <button type="submit" value="cancel" autofocus class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50">
+                    إلغاء
+                </button>
+                <button type="button" id="btn-confirm-clear" class="px-5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-sm">
+                    نعم، مسح السجل
+                </button>
+            </form>
+        </div>
+    </dialog>
+
+    <!-- تذييل الصفحة -->
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-600 mt-auto">
+        <p class="font-bold text-sprix-navy">مستر محمد إبراهيم الكاشف — معلم البرمجة والذكاء الاصطناعي | <a href="https://wa.me/201022734837" target="_blank" rel="noopener noreferrer" dir="ltr" class="font-mono text-sprix-accent hover:underline">01022734837</a></p>
+        <p class="text-slate-400 mt-1">محاكاة تعليمية للاختبار الدولي TOFAS - منهج QUREO JavaScript المستوى الأول</p>
+    </footer>
+
+    <!-- قاعدة بيانات الأسئلة والمنطق البرمجي والتخزين المحلي والسحابي -->
+    <script>
+        (function () {
+            'use strict';
+
+            const TOTAL_EXAM_SECONDS = 70 * 60; // 70 دقيقة
+            const TEACHER_PIN = '1035';
+            const STORAGE_KEY = 'tofas_qureo_reports_v1';
+
+            // --- بنك الأسئلة (35 سؤالاً في أساسيات JavaScript - مستوى QUREO / TOFAS 1) ---
+            const QUESTIONS = [
+                {
+                    id: 1,
+                    type: 'find_output',
+                    prompt: 'ما هي المخرجات التي سيطبعها الكود التالي؟',
+                    code: 'console.log("TOFAS JavaScript");',
+                    options: [
+                        '"TOFAS JavaScript"',
+                        'TOFAS JavaScript',
+                        'console.log',
+                        'خطأ برمجي (SyntaxError)'
+                    ],
+                    correctIndex: 1,
+                    explanation: 'تطبع دالة console.log النص الموجود داخل علامتي التنصيص بدون طباعة علامتي التنصيص نفسها.'
+                },
+                {
+                    id: 2,
+                    type: 'find_code',
+                    prompt: 'أي من الأكواد التالية يطبع المخرجات المطلوبة بشكل صحيح؟',
+                    targetOutput: 'Hello, QUREO!',
+                    options: [
+                        'console.log(Hello, QUREO!);',
+                        'Console.log("Hello, QUREO!");',
+                        'console.log("Hello, QUREO!");',
+                        'print("Hello, QUREO!");'
+                    ],
+                    correctIndex: 2,
+                    explanation: 'في JavaScript يجب كتابة console بحروف صغيرة ووضع النص بين علامتي تنصيص داخل الأقواس.'
+                },
+                {
+                    id: 3,
+                    type: 'find_output',
+                    prompt: 'ما ناتج تنفيذ الكود التالي؟',
+                    code: 'console.log(2 + 3 * 4);',
+                    options: [
+                        '20',
+                        '14',
+                        '24',
+                        '9'
+                    ],
+                    correctIndex: 1,
+                    explanation: 'أولوية عملية الضرب (*) أعلى من الجمع (+)، لذا يُحسب 3 * 4 = 12 أولاً ثم 2 + 12 = 14.'
+                },
+                {
+                    id: 4,
+                    type: 'find_output',
+                    prompt: 'ما هي القيمة التي ستُطبع في وحدة التحكم؟',
+                    code: 'console.log(17 % 5);',
+                    options: [
+                        '3',
+                        '2',
+                        '3.4',
+                        '5'
+                    ],
+                    correctIndex: 1,
+                    explanation: 'المعامل (%) يحسب باقي القسمة؛ قسمة 17 على 5 تساوي 3 والباقي 2.'
+                },
+                {
+                    id: 5,
+                    type: 'find_output',
+                    prompt: 'ما هي المخرجات الناتجة عن الكود التالي؟',
+                    code: 'console.log("5" + 3);',
+                    options: [
+                        '8',
+                        '53',
+                        '5 + 3',
+                        'خطأ برمجي'
+                    ],
+                    correctIndex: 1,
+                    explanation: 'عند جمع نص ("5") مع رقم (3)، يتحول الرقم إلى نص ويتم دمجهما لتصبح النتيجة "53".'
+                },
+                {
+                    id: 6,
+                    type: 'find_output',
+                    prompt: 'ما ناتج تنفيذ السطر التالي؟',
+                    code: 'console.log(2 + 3 + "5");',
+                    options: [
+                        '10',
+                        '235',
+                        '55',
+                        '28'
+                    ],
+                    correctIndex: 2,
+                    explanation: 'يتم التنفيذ من اليسار إلى اليمين: أولاً 2 + 3 = 5 (رقم)، ثم 5 + "5" = "55" (دمج نصي).'
+                },
+                {
+                    id: 7,
+                    type: 'find_output',
+                    prompt: 'ما القيمة النهائية التي سيطبعها الكود التالي؟',
+                    code: 'let x = 10;\nx = x + 5;\nconsole.log(x);',
+                    options: [
+                        '10',
+                        '5',
+                        '15',
+                        'x + 5'
+                    ],
+                    correctIndex: 2,
+                    explanation: 'يبدأ المتغير x بالقيمة 10، ثم يتم تحديثه إلى 10 + 5 = 15، وأخيراً تُطبع قيمته 15.'
+                },
+                {
+                    id: 8,
+                    type: 'find_code',
+                    prompt: 'أي كود يطبع قيمة المتغير score (100) بشكل صحيح؟',
+                    targetOutput: '100',
+                    options: [
+                        'let score = 100;\nconsole.log("score");',
+                        'let score = 100;\nconsole.log(score);',
+                        'let score == 100;\nconsole.log(score);',
+                        'let score = "score";\nconsole.log(score);'
+                    ],
+                    correctIndex: 1,
+                    explanation: 'لطباعة قيمة المتغير نمرر اسمه بدون علامتي تنصيص: console.log(score)، ونستخدم = لتعيين القيمة.'
+                },
+                {
+                    id: 9,
+                    type: 'find_output',
+                    prompt: 'ما ناتج تنفيذ الكود التالي؟',
+                    code: 'let points = 20;\npoints += 10;\npoints -= 4;\nconsole.log(points);',
+                    options: [
+                        '26',
+                        '30',
+                        '16',
+                        '34'
+                    ],
+                    correctIndex: 0,
+                    explanation: 'تبدأ النقاط بـ 20، ثم += 10 تجعلها 30، ثم -= 4 تجعلها 26.'
+                },
+                {
+                    id: 10,
+                    type: 'find_output',
+                    prompt: 'ماذا سيطبع الكود التالي؟',
+                    code: 'let count = 7;\ncount++;\nconsole.log(count);',
+                    options: [
+                        '7',
+                        '8',
+                        '9',
+                        '71'
+                    ],
+                    correctIndex: 1,
+                    explanation: 'المعامل ++ يزيد قيمة المتغير بمقدار 1، فتصبح قيمة count هي 8.'
+                },
+                {
+                    id: 11,
+                    type: 'find_output',
+                    prompt: 'ما هي المخرجات التي سيطبعها هذا الكود؟',
+                    code: 'let name = "Ali";\nconsole.log("Hi " + name);',
+                    options: [
+                        'Hi name',
+                        'HiAli',
+                        'Hi Ali',
+                        'Ali'
+                    ],
+                    correctIndex: 2,
+                    explanation: 'المسافة الموجودة داخل "Hi " تبقى قبل قيمة المتغير name، فتُطبع الجملة "Hi Ali".'
+                },
+                {
+                    id: 12,
+                    type: 'find_output',
+                    prompt: 'ما ناتج المقارنة التالية؟',
+                    code: 'let a = 5;\nconsole.log(a == 5);',
+                    options: [
+                        '5',
+                        'true',
+                        'false',
+                        'a == 5'
+                    ],
+                    correctIndex: 1,
+                    explanation: 'المعامل == يتحقق من تساوي القيمتين، وبما أن a تساوي 5 فإن النتيجة المنطقية هي true.'
+                },
+                {
+                    id: 13,
+                    type: 'find_output',
+                    prompt: 'ما القيمة التي ستُطبع عند استخدام === في الكود التالي؟',
+                    code: 'console.log(10 === "10");',
+                    options: [
+                        'true',
+                        'false',
+                        '10',
+                        'undefined'
+                    ],
+                    correctIndex: 1,
+                    explanation: 'المعامل === يقارن القيمة والنوع معاً؛ الرقم 10 يختلف في النوع عن النص "10"، لذا النتيجة false.'
+                },
+                {
+                    id: 14,
+                    type: 'find_output',
+                    prompt: 'ماذا سيطبع الكود التالي؟',
+                    code: 'let x = 8;\nconsole.log(x != 8);',
+                    options: [
+                        'true',
+                        'false',
+                        '8',
+                        '0'
+                    ],
+                    correctIndex: 1,
+                    explanation: 'المعامل != يعني "لا يساوي". وبما أن 8 تساوي 8، فإن العبارة 8 != 8 خاطئة (false).'
+                },
+                {
+                    id: 15,
+                    type: 'find_code',
+                    prompt: 'أي كود يتحقق إذا كانت x تساوي 10 فيطبع "Ten" وإلا يطبع "Other" بشكل صحيح؟',
+                    targetOutput: 'Other',
+                    options: [
+                        'let x = 5;\nif (x = 10) {\n  console.log("Ten");\n} else {\n  console.log("Other");\n}',
+                        'let x = 5;\nif x == 10 {\n  console.log("Ten");\n} else {\n  console.log("Other");\n}',
+                        'let x = 5;\nif (x == 10) {\n  console.log("Ten");\n} else {\n  console.log("Other");\n}',
+                        'let x = 5;\nif (x == 10);\n  console.log("Ten");'
+                    ],
+                    correctIndex: 2,
+                    explanation: 'شرط if يجب أن يُكتب داخل قوسين () مع استخدام == للمقارنة (وليس = التي تغيّر قيمة المتغير)، وبدون فاصلة منقوطة بعد القوس.'
+                },
+                {
+                    id: 16,
+                    type: 'find_output',
+                    prompt: 'ما هي المخرجات الناتجة عن الجملة الشرطية التالية؟',
+                    code: 'let age = 15;\nif (age >= 18) {\n  console.log("Adult");\n} else {\n  console.log("Minor");\n}',
+                    options: [
+                        'Adult',
+                        'Minor',
+                        '15',
+                        'لا شيء يُطبع'
+                    ],
+                    correctIndex: 1,
+                    explanation: 'بما أن 15 ليست أكبر من أو تساوي 18، يكون الشرط false وينتقل التنفيذ إلى كتلة else ليطبع "Minor".'
+                },
+                {
+                    id: 17,
+                    type: 'find_output',
+                    prompt: 'ماذا سيطبع الكود التالي؟',
+                    code: 'let score = 82;\nif (score >= 90) {\n  console.log("A");\n} else if (score >= 80) {\n  console.log("B");\n} else {\n  console.log("C");\n}',
+                    options: [
+                        'A',
+                        'B',
+                        'C',
+                        'B\nC'
+                    ],
+                    correctIndex: 1,
+                    explanation: 'الشرط الأول (82 >= 90) خاطئ، والشرط الثاني (82 >= 80) صحيح، لذا يُطبع "B" ويتوقف باقي السلسلة.'
+                },
+                {
+                    id: 18,
+                    type: 'find_output',
+                    prompt: 'ما ناتج استخدام المعامل المنطقي (&&) في الكود التالي؟',
+                    code: 'let a = 12;\nlet b = 5;\nconsole.log(a > 10 && b > 10);',
+                    options: [
+                        'true',
+                        'false',
+                        '12',
+                        '5'
+                    ],
+                    correctIndex: 1,
+                    explanation: 'المعامل && يتطلب تحقق الشرطين معاً؛ الشرط الأول true لكن الثاني (5 > 10) false، لذا النتيجة false.'
+                },
+                {
+                    id: 19,
+                    type: 'find_output',
+                    prompt: 'ما هي المخرجات التي سيطبعها الكود التالي؟',
+                    code: 'let day = "Friday";\nif (day == "Friday" || day == "Saturday") {\n  console.log("Weekend");\n} else {\n  console.log("Workday");\n}',
+                    options: [
+                        'Workday',
+                        'Weekend',
+                        'Friday',
+                        'true'
+                    ],
+                    correctIndex: 1,
+                    explanation: 'المعامل || يكفي فيه تحقق أحد الشرطين فقط؛ وبما أن day == "Friday" صحيح، يُطبع "Weekend".'
+                },
+                {
+                    id: 20,
+                    type: 'find_output',
+                    prompt: 'ما ناتج تنفيذ الكود التالي؟',
+                    code: 'let isReady = false;\nconsole.log(!isReady);',
+                    options: [
+                        'false',
+                        'true',
+                        'undefined',
+                        'null'
+                    ],
+                    correctIndex: 1,
+                    explanation: 'المعامل المنطقي ! يعكس القيمة المنطقية؛ عكس false هو true.'
+                },
+                {
+                    id: 21,
+                    type: 'find_output',
+                    prompt: 'ما هي المخرجات التي ستظهر عند تشغيل حلقة التكرار التالية؟',
+                    code: 'for (let i = 1; i <= 3; i++) {\n  console.log(i);\n}',
+                    options: [
+                        '1\n2',
+                        '0\n1\n2\n3',
+                        '1\n2\n3',
+                        '1\n2\n3\n4'
+                    ],
+                    correctIndex: 2,
+                    explanation: 'الحلقة تبدأ من i = 1 وتستمر طالما i <= 3 مع الزيادة بواحد في كل دورة، فتطبع 1 ثم 2 ثم 3.'
+                },
+                {
+                    id: 22,
+                    type: 'find_output',
+                    prompt: 'ما ناتج حلقة التكرار التالية؟',
+                    code: 'for (let i = 0; i < 4; i++) {\n  console.log(i * 2);\n}',
+                    options: [
+                        '0\n2\n4\n6',
+                        '2\n4\n6\n8',
+                        '0\n2\n4\n6\n8',
+                        '0\n1\n2\n3'
+                    ],
+                    correctIndex: 0,
+                    explanation: 'تأخذ i القيم 0، 1، 2، 3، وفي كل مرة يُطبع i * 2 فتكون المخرجات 0، 2، 4، 6.'
+                },
+                {
+                    id: 23,
+                    type: 'find_output',
+                    prompt: 'ما القيمة النهائية للمتغير sum التي يطبعها الكود التالي؟',
+                    code: 'let sum = 0;\nfor (let i = 1; i <= 4; i++) {\n  sum += i;\n}\nconsole.log(sum);',
+                    options: [
+                        '4',
+                        '6',
+                        '10',
+                        '15'
+                    ],
+                    correctIndex: 2,
+                    explanation: 'تجمع الحلقة الأعداد 1 + 2 + 3 + 4 داخل sum، فيكون المجموع النهائي 10.'
+                },
+                {
+                    id: 24,
+                    type: 'find_code',
+                    prompt: 'أي من الأكواد التالية يطبع الأعداد التنازلية المطلوبة؟',
+                    targetOutput: '5\n4\n3',
+                    options: [
+                        'for (let i = 5; i >= 3; i--) {\n  console.log(i);\n}',
+                        'for (let i = 5; i > 3; i--) {\n  console.log(i);\n}',
+                        'for (let i = 3; i <= 5; i++) {\n  console.log(i);\n}',
+                        'for (let i = 5; i >= 3; i++) {\n  console.log(i);\n}'
+                    ],
+                    correctIndex: 0,
+                    explanation: 'نبدأ من 5 والشرط i >= 3 مع إنقاص العداد بـ i-- لطباعة 5 ثم 4 ثم 3.'
+                },
+                {
+                    id: 25,
+                    type: 'find_output',
+                    prompt: 'ما هي مخرجات حلقة while التالية؟',
+                    code: 'let n = 3;\nwhile (n > 0) {\n  console.log(n);\n  n--;\n}',
+                    options: [
+                        '3\n2\n1\n0',
+                        '3\n2\n1',
+                        '2\n1\n0',
+                        'تكرار لا نهائي'
+                    ],
+                    correctIndex: 1,
+                    explanation: 'تستمر الحلقة طالما n > 0؛ تطبع 3 ثم 2 ثم 1، وعندما تصبح n = 0 يتوقف التكرار.'
+                },
+                {
+                    id: 26,
+                    type: 'find_output',
+                    prompt: 'ماذا سيطبع الكود التالي عند استخدام break؟',
+                    code: 'for (let i = 1; i <= 5; i++) {\n  if (i == 3) {\n    break;\n  }\n  console.log(i);\n}',
+                    options: [
+                        '1\n2\n3',
+                        '1\n2',
+                        '1\n2\n4\n5',
+                        '3'
+                    ],
+                    correctIndex: 1,
+                    explanation: 'الأمر break يوقف الحلقة فوراً عند تحقق الشرط i == 3 قبل الوصول لـ console.log، لذا يُطبع 1 و2 فقط.'
+                },
+                {
+                    id: 27,
+                    type: 'find_output',
+                    prompt: 'ماذا سيطبع الكود التالي عند استخدام continue؟',
+                    code: 'for (let i = 1; i <= 4; i++) {\n  if (i == 2) {\n    continue;\n  }\n  console.log(i);\n}',
+                    options: [
+                        '1',
+                        '1\n3\n4',
+                        '1\n2\n3\n4',
+                        '2'
+                    ],
+                    correctIndex: 1,
+                    explanation: 'الأمر continue يتخطى بقية الدورة الحالية عند i == 2 فقط وتكمل الحلقة باقي الأعداد: 1 و3 و4.'
+                },
+                {
+                    id: 28,
+                    type: 'find_output',
+                    prompt: 'ما هي القيمة التي ستُطبع من المصفوفة التالية؟',
+                    code: 'let colors = ["Red", "Green", "Blue"];\nconsole.log(colors[1]);',
+                    options: [
+                        'Red',
+                        'Green',
+                        'Blue',
+                        'undefined'
+                    ],
+                    correctIndex: 1,
+                    explanation: 'الترقيم (Index) في المصفوفات يبدأ من 0؛ إذن العنصر رقم 0 هو "Red" ورقم 1 هو "Green".'
+                },
+                {
+                    id: 29,
+                    type: 'find_output',
+                    prompt: 'ما القيمة التي تطبعها خاصية length في الكود التالي؟',
+                    code: 'let nums = [10, 20, 30, 40];\nconsole.log(nums.length);',
+                    options: [
+                        '3',
+                        '4',
+                        '40',
+                        '100'
+                    ],
+                    correctIndex: 1,
+                    explanation: 'الخاصية length تُرجع عدد عناصر المصفوفة، وهنا تحتوي المصفوفة على 4 عناصر.'
+                },
+                {
+                    id: 30,
+                    type: 'find_output',
+                    prompt: 'ما الناتج النهائي بعد تعديل المصفوفة وإضافة عنصر؟',
+                    code: 'let items = ["Pen", "Book"];\nitems[1] = "Notebook";\nitems.push("Bag");\nconsole.log(items.length);',
+                    options: [
+                        '2',
+                        '3',
+                        '4',
+                        'Notebook'
+                    ],
+                    correctIndex: 1,
+                    explanation: 'التعديل على items[1] لا يغير طول المصفوفة (يبقى 2)، ثم تضيف push عنصراً ثالثاً ليصبح الطول 3.'
+                },
+                {
+                    id: 31,
+                    type: 'find_code',
+                    prompt: 'أي كود يطبع جميع عناصر المصفوفة arr بالترتيب؟',
+                    targetOutput: '10\n20\n30',
+                    options: [
+                        'let arr = [10, 20, 30];\nfor (let i = 0; i < arr.length; i++) {\n  console.log(arr[i]);\n}',
+                        'let arr = [10, 20, 30];\nfor (let i = 1; i <= arr.length; i++) {\n  console.log(arr[i]);\n}',
+                        'let arr = [10, 20, 30];\nfor (let i = 0; i <= arr.length; i++) {\n  console.log(arr[i]);\n}',
+                        'let arr = [10, 20, 30];\nconsole.log(arr.length);'
+                    ],
+                    correctIndex: 0,
+                    explanation: 'للمرور على كل عناصر المصفوفة نبدأ من i = 0 ونستمر طالما i < arr.length حتى لا نخرج عن آخر فهرس (2).'
+                },
+                {
+                    id: 32,
+                    type: 'find_output',
+                    prompt: 'ما المخرجات التي تنتج عن استدعاء الدالة التالية؟',
+                    code: 'function greet(name) {\n  console.log("Welcome " + name);\n}\ngreet("Omar");',
+                    options: [
+                        'Welcome name',
+                        'Welcome Omar',
+                        'Omar',
+                        'لا شيء يُطبع'
+                    ],
+                    correctIndex: 1,
+                    explanation: 'عند استدعاء greet("Omar") يأخذ المعامل name القيمة "Omar" وتُطبع الجملة "Welcome Omar".'
+                },
+                {
+                    id: 33,
+                    type: 'find_output',
+                    prompt: 'ما هي القيمة التي يطبعها الكود التالي؟',
+                    code: 'function add(a, b) {\n  return a + b;\n}\nlet result = add(4, 6);\nconsole.log(result);',
+                    options: [
+                        '46',
+                        '10',
+                        'a + b',
+                        'undefined'
+                    ],
+                    correctIndex: 1,
+                    explanation: 'الدالة add تُرجع مجموع المعاملين (4 + 6 = 10) عبر return، ويُخزن الناتج في result ثم يُطبع.'
+                },
+                {
+                    id: 34,
+                    type: 'find_output',
+                    prompt: 'ما ناتج تنفيذ الكود التالي؟',
+                    code: 'function doubleVal(n) {\n  return n * 2;\n}\nconsole.log(doubleVal(5) + 3);',
+                    options: [
+                        '16',
+                        '13',
+                        '10',
+                        '8'
+                    ],
+                    correctIndex: 1,
+                    explanation: 'تُرجع الدالة doubleVal(5) القيمة 10، ثم يُجمع عليها 3 لتصبح النتيجة النهائية 13.'
+                },
+                {
+                    id: 35,
+                    type: 'find_code',
+                    prompt: 'أي كود يتحقق إذا كان المتغير num زوجياً ويطبع "Even"؟',
+                    targetOutput: 'Even',
+                    options: [
+                        'let num = 8;\nif (num % 2 == 1) {\n  console.log("Even");\n}',
+                        'let num = 8;\nif (num / 2 == 0) {\n  console.log("Even");\n}',
+                        'let num = 8;\nif (num % 2 == 0) {\n  console.log("Even");\n}',
+                        'let num = 8;\nif (num % 2 = 0) {\n  console.log("Even");\n}'
+                    ],
+                    correctIndex: 2,
+                    explanation: 'يكون العدد زوجياً إذا كان باقي قسمته على 2 يساوي صفراً: num % 2 == 0.'
+                }
+            ];
+
+            // --- حالة الاختبار ---
+            function createInitialExamState() {
+                return {
+                    studentName: '',
+                    studentGroup: '',
+                    currentIdx: 0,
+                    answers: new Array(QUESTIONS.length).fill(null),
+                    flagged: new Array(QUESTIONS.length).fill(false),
+                    remainingSeconds: TOTAL_EXAM_SECONDS,
+                    timerInterval: null,
+                    examStartTime: null,
+                    isSubmitted: false
+                };
+            }
+
+            let examState = createInitialExamState();
+            let allReportsCache = loadLocalReports();
+            let cloudDb = null;
+            let cloudUser = null;
+            let cloudAppId = typeof __app_id !== 'undefined' ? __app_id : 'tofas-qureo-exam-default';
+
+            // --- التخزين المحلي ---
+            function loadLocalReports() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return [];
+                    const parsed = JSON.parse(raw);
+                    return Array.isArray(parsed) ? parsed : [];
+                } catch {
+                    return [];
+                }
+            }
+
+            function saveLocalReports(reports) {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(reports));
+                } catch (err) {
+                    console.warn('LocalStorage save failed:', err);
+                }
+            }
+
+            function setConnectionStatus(dotClass, text) {
+                const statusEl = document.getElementById('connection-status');
+                if (!statusEl) return;
+                const dot = document.createElement('span');
+                dot.className = `w-2 h-2 rounded-full ${dotClass}`;
+                statusEl.replaceChildren(dot, document.createTextNode(' ' + text));
+            }
+
+            // --- تهيئة Firebase اختيارياً (عند توفر الإعدادات فقط) ---
+            async function initFirebaseIfConfigured() {
+                const rawConfig = typeof __firebase_config !== 'undefined'
+                    ? __firebase_config
+                    : (window.FIREBASE_CONFIG ? JSON.stringify(window.FIREBASE_CONFIG) : null);
+
+                if (!rawConfig) {
+                    setConnectionStatus('bg-emerald-500', 'جاهز (حفظ تلقائي محلي في المتصفح)');
+                    return;
+                }
+
+                try {
+                    const firebaseConfig = typeof rawConfig === 'string' ? JSON.parse(rawConfig) : rawConfig;
+                    const [appMod, authMod, fsMod] = await Promise.all([
+                        import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
+                        import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js'),
+                        import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js')
+                    ]);
+
+                    const app = appMod.initializeApp(firebaseConfig);
+                    const auth = authMod.getAuth(app);
+                    cloudDb = fsMod.getFirestore(app);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await authMod.signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await authMod.signInAnonymously(auth);
+                    }
+
+                    authMod.onAuthStateChanged(auth, (user) => {
+                        cloudUser = user;
+                        if (user) {
+                            setConnectionStatus('bg-emerald-500', 'متصل بالسحابة (حفظ تلقائي للتقارير)');
+                            const reportsCol = fsMod.collection(cloudDb, 'artifacts', cloudAppId, 'public', 'data', 'tofas_reports');
+                            fsMod.onSnapshot(reportsCol, (snapshot) => {
+                                const list = [];
+                                snapshot.forEach((docSnap) => {
+                                    list.push({ id: docSnap.id, ...docSnap.data() });
+                                });
+                                list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+                                allReportsCache = list;
+                                saveLocalReports(list);
+                                renderTeacherTable(list);
+                            }, (error) => {
+                                console.error('Snapshot error:', error);
+                            });
+                        }
+                    });
+                } catch (err) {
+                    console.error('Firebase Init Error:', err);
+                    setConnectionStatus('bg-amber-500', 'وضع العمل المحلي (المتصفح)');
+                }
+            }
+
+            async function saveReport(reportData) {
+                allReportsCache.unshift(reportData);
+                saveLocalReports(allReportsCache);
+                renderTeacherTable(allReportsCache);
+
+                if (!cloudDb || !cloudUser) return;
+                try {
+                    const fsMod = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+                    const reportsCol = fsMod.collection(cloudDb, 'artifacts', cloudAppId, 'public', 'data', 'tofas_reports');
+                    await fsMod.addDoc(reportsCol, reportData);
+                } catch (err) {
+                    console.error('Cloud save failed:', err);
+                }
+            }
+
+            function getCachedReports() {
+                return allReportsCache;
+            }
+
+            // --- الإشعارات ونسخ الرابط ---
+            function showToast(message, type = 'info') {
+                const container = document.getElementById('toast-container');
+                if (!container) return;
+                const toast = document.createElement('div');
+                const colors = {
+                    info: 'bg-sprix-navy text-white border-blue-400',
+                    success: 'bg-emerald-700 text-white border-emerald-400',
+                    warning: 'bg-amber-600 text-white border-amber-300',
+                    error: 'bg-red-700 text-white border-red-400'
+                };
+                toast.className = `${colors[type] || colors.info} border-r-4 px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-bold transition-all duration-300`;
+                toast.textContent = message;
+                container.appendChild(toast);
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    setTimeout(() => toast.remove(), 300);
+                }, 4000);
+            }
+
+            function legacyCopy(text) {
+                const previousFocus = document.activeElement;
+                const field = Object.assign(document.createElement('textarea'), { value: text });
+                field.setAttribute('readonly', '');
+                field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+                document.body.append(field);
+                field.select();
+                try {
+                    return document.execCommand('copy');
+                } finally {
+                    field.remove();
+                    previousFocus?.focus({ preventScroll: true });
+                }
+            }
+
+            async function copyExamLink() {
+                const url = window.location.href;
+                try {
+                    if (navigator.clipboard && window.isSecureContext) {
+                        await navigator.clipboard.writeText(url);
+                    } else if (!legacyCopy(url)) {
+                        throw new Error('Copy failed');
+                    }
+                    showToast('تم نسخ رابط الاختبار بنجاح لمشاركته مع الطلاب.', 'success');
+                } catch {
+                    if (legacyCopy(url)) {
+                        showToast('تم نسخ رابط الاختبار بنجاح لمشاركته مع الطلاب.', 'success');
+                    } else {
+                        showToast('تعذر النسخ التلقائي، يمكنك نسخ الرابط من شريط العنوان.', 'warning');
+                    }
+                }
+            }
+
+            // --- إظهار/إخفاء الشاشات والمؤقت ---
+            function showTimer(visible) {
+                const el = document.getElementById('timer-container');
+                if (!el) return;
+                el.classList.toggle('hidden', !visible);
+                el.classList.toggle('flex', visible);
+            }
+
+            function showOnlyView(viewId) {
+                const views = ['view-login', 'view-exam', 'view-student-result', 'view-teacher-dashboard'];
+                views.forEach((id) => {
+                    const el = document.getElementById(id);
+                    if (el) el.classList.toggle('hidden', id !== viewId);
+                });
+            }
+
+            // --- بدء الاختبار ---
+            function startExam() {
+                const nameEl = document.getElementById('student-name');
+                const groupEl = document.getElementById('student-group');
+                const nameInput = nameEl.value.trim();
+                const groupInput = groupEl.value.trim();
+
+                if (!nameInput || nameInput.length < 3) {
+                    showToast('يرجى إدخال اسم الطالب بشكل صحيح قبل بدء الاختبار.', 'error');
+                    nameEl.focus();
+                    return;
+                }
+                if (!groupInput) {
+                    showToast('يرجى إدخال الصف أو المجموعة قبل بدء الاختبار.', 'error');
+                    groupEl.focus();
+                    return;
+                }
+
+                if (examState.timerInterval) clearInterval(examState.timerInterval);
+                examState = createInitialExamState();
+                examState.studentName = nameInput;
+                examState.studentGroup = groupInput;
+                examState.examStartTime = Date.now();
+
+                document.getElementById('display-student-name').textContent = examState.studentName;
+                document.getElementById('display-student-group').textContent = examState.studentGroup;
+                document.getElementById('total-q-num').textContent = QUESTIONS.length;
+
+                showOnlyView('view-exam');
+                showTimer(true);
+
+                buildNavGrid();
+                renderQuestion(0);
+                startExamTimer();
+            }
+
+            // --- المؤقت الزمني الكلي للاختبار (70 دقيقة = 4200 ثانية) ---
+            function startExamTimer() {
+                if (examState.timerInterval) clearInterval(examState.timerInterval);
+                updateTimerDisplay();
+
+                examState.timerInterval = setInterval(() => {
+                    if (examState.isSubmitted) {
+                        clearInterval(examState.timerInterval);
+                        return;
+                    }
+
+                    if (examState.remainingSeconds > 0) {
+                        examState.remainingSeconds--;
+                        updateTimerDisplay();
+
+                        if (examState.remainingSeconds === 600) {
+                            showToast('تنبيه: متبقي 10 دقائق على انتهاء وقت الاختبار!', 'warning');
+                        } else if (examState.remainingSeconds === 180) {
+                            showToast('تنبيه: متبقي 3 دقائق فقط! يرجى مراجعة إجاباتك.', 'error');
+                        }
+                    } else {
+                        clearInterval(examState.timerInterval);
+                        showToast('انتهى الوقت المخصص للاختبار (70 دقيقة)! جاري حفظ وتسليم إجاباتك...', 'warning');
+                        submitExam(true);
+                    }
+                }, 1000);
+            }
+
+            function updateTimerDisplay() {
+                const secs = examState.remainingSeconds;
+                const mins = Math.floor(secs / 60);
+                const remSecs = secs % 60;
+                const formatted = `${String(mins).padStart(2, '0')}:${String(remSecs).padStart(2, '0')}`;
+                const timerEl = document.getElementById('exam-timer');
+                timerEl.textContent = formatted;
+
+                if (secs <= 180) {
+                    timerEl.className = 'font-mono font-bold text-base sm:text-lg text-red-400 animate-pulse';
+                } else if (secs <= 600) {
+                    timerEl.className = 'font-mono font-bold text-base sm:text-lg text-amber-300';
+                } else {
+                    timerEl.className = 'font-mono font-bold text-base sm:text-lg text-emerald-400';
+                }
+            }
+
+            // --- بناء شبكة أرقام الأسئلة الجانبية ---
+            function buildNavGrid() {
+                const grid = document.getElementById('question-nav-grid');
+                const buttons = QUESTIONS.map((_, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.id = `nav-btn-${idx}`;
+                    btn.textContent = idx + 1;
+                    btn.setAttribute('aria-label', `الانتقال إلى السؤال ${idx + 1}`);
+                    btn.addEventListener('click', () => renderQuestion(idx));
+                    return btn;
+                });
+                grid.replaceChildren(...buttons);
+                updateNavGridStyles();
+            }
+
+            function updateNavGridStyles() {
+                let answeredCount = 0;
+                QUESTIONS.forEach((_, idx) => {
+                    const btn = document.getElementById(`nav-btn-${idx}`);
+                    if (!btn) return;
+                    const isAnswered = examState.answers[idx] !== null;
+                    if (isAnswered) answeredCount++;
+
+                    const isCurrent = idx === examState.currentIdx;
+                    const isFlagged = examState.flagged[idx];
+
+                    let classes = 'h-9 rounded-lg font-bold text-xs transition flex items-center justify-center border ';
+                    if (isCurrent) {
+                        classes += 'bg-sprix-accent text-white border-sprix-navy ring-2 ring-blue-300';
+                        btn.setAttribute('aria-current', 'step');
+                    } else {
+                        btn.removeAttribute('aria-current');
+                        if (isFlagged) {
+                            classes += 'bg-amber-400 text-slate-900 border-amber-500';
+                        } else if (isAnswered) {
+                            classes += 'bg-emerald-500 text-white border-emerald-600';
+                        } else {
+                            classes += 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-blue-50';
+                        }
+                    }
+                    btn.className = classes;
+                });
+                document.getElementById('answered-counter').textContent = `${answeredCount} / ${QUESTIONS.length}`;
+            }
+
+            // --- عرض السؤال الحالي ---
+            function renderQuestion(idx) {
+                examState.currentIdx = idx;
+                const q = QUESTIONS[idx];
+
+                document.getElementById('current-q-num').textContent = idx + 1;
+                document.getElementById('q-badge-num').textContent = idx + 1;
+                document.getElementById('question-prompt').textContent = q.prompt;
+
+                const flagBtn = document.getElementById('btn-flag');
+                flagBtn.setAttribute('aria-pressed', String(examState.flagged[idx]));
+                if (examState.flagged[idx]) {
+                    flagBtn.className = 'text-xs font-bold px-3 py-1.5 rounded-lg border border-amber-400 bg-amber-100 text-amber-900 flex items-center gap-1 transition';
+                } else {
+                    flagBtn.className = 'text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-amber-50 text-slate-600 flex items-center gap-1 transition';
+                }
+
+                const stimBox = document.getElementById('question-stimulus-box');
+                if (q.type === 'find_code') {
+                    stimBox.innerHTML = `
+                        <div class="bg-slate-50 border-r-4 border-sprix-accent rounded-xl p-4 shadow-inner">
+                            <span class="block text-[11px] font-bold text-slate-500 mb-1.5">المخرجات المطلوبة (Output):</span>
+                            <pre class="code-block font-bold text-base sm:text-lg text-slate-900 whitespace-pre-wrap leading-relaxed">${escapeHtml(q.targetOutput)}</pre>
+                        </div>
+                    `;
+                } else {
+                    stimBox.innerHTML = `
+                        <div class="bg-slate-900 text-slate-100 rounded-xl p-4 shadow-inner border border-slate-700">
+                            <div class="flex items-center justify-between text-[11px] text-slate-400 mb-2 border-b border-slate-700 pb-1.5">
+                                <span>JavaScript Code</span>
+                                <span class="font-mono">script.js</span>
+                            </div>
+                            <pre class="code-block text-sm sm:text-base text-emerald-300 whitespace-pre-wrap leading-relaxed">${escapeHtml(q.code)}</pre>
+                        </div>
+                    `;
+                }
+
+                const optionsGrid = document.getElementById('options-grid');
+                const optionCards = q.options.map((optText, optIdx) => {
+                    const isSelected = examState.answers[idx] === optIdx;
+                    const card = document.createElement('button');
+                    card.type = 'button';
+                    card.setAttribute('aria-pressed', String(isSelected));
+                    card.addEventListener('click', () => selectOption(optIdx));
+                    card.className = `w-full text-right cursor-pointer rounded-xl border-2 p-4 transition-all flex items-start gap-3 ${
+                        isSelected
+                            ? 'border-sprix-accent bg-blue-50/70 shadow-md'
+                            : 'border-slate-200 bg-white hover:border-blue-300 hover:bg-slate-50'
+                    }`;
+
+                    const isCodeOption = q.type === 'find_code';
+                    card.innerHTML = `
+                        <span class="flex-shrink-0 w-7 h-7 rounded-full font-bold text-sm flex items-center justify-center mt-0.5 ${
+                            isSelected ? 'bg-sprix-accent text-white' : 'bg-slate-100 text-slate-700 border border-slate-300'
+                        }">
+                            ${optIdx + 1}
+                        </span>
+                        <span class="flex-grow overflow-x-auto block">
+                            ${isCodeOption
+                                ? `<pre class="code-block text-xs sm:text-sm text-slate-800 whitespace-pre-wrap leading-relaxed">${escapeHtml(optText)}</pre>`
+                                : `<pre class="font-sans font-bold text-sm sm:text-base text-slate-800 whitespace-pre-wrap leading-relaxed text-right">${escapeHtml(optText)}</pre>`
+                            }
+                        </span>
+                    `;
+                    return card;
+                });
+                optionsGrid.replaceChildren(...optionCards);
+
+                document.getElementById('btn-prev').disabled = idx === 0;
+                const nextBtnText = document.getElementById('btn-next-text');
+                nextBtnText.textContent = idx === QUESTIONS.length - 1 ? 'إنهاء وتسليم' : 'التالي';
+
+                updateTimerDisplay();
+                updateNavGridStyles();
+            }
+
+            function selectOption(optIdx) {
+                if (examState.isSubmitted || examState.remainingSeconds <= 0) {
+                    showToast('انتهى وقت الاختبار!', 'warning');
+                    return;
+                }
+                examState.answers[examState.currentIdx] = optIdx;
+                renderQuestion(examState.currentIdx);
+            }
+
+            function toggleFlagQuestion() {
+                const idx = examState.currentIdx;
+                examState.flagged[idx] = !examState.flagged[idx];
+                renderQuestion(idx);
+            }
+
+            function prevQuestion() {
+                if (examState.currentIdx > 0) {
+                    renderQuestion(examState.currentIdx - 1);
+                }
+            }
+
+            function nextQuestion() {
+                if (examState.currentIdx < QUESTIONS.length - 1) {
+                    renderQuestion(examState.currentIdx + 1);
+                } else {
+                    openFinishConfirmModal();
+                }
+            }
+
+            // --- نافذة تأكيد التسليم ---
+            function openFinishConfirmModal() {
+                const unanswered = examState.answers.filter((a) => a === null).length;
+                const msgEl = document.getElementById('finish-modal-msg');
+                if (unanswered > 0) {
+                    msgEl.innerHTML = `تنبيه: لديك عدد <strong class="text-red-600">${unanswered}</strong> سؤال لم تقم بالإجابة عنه بعد.<br>هل أنت متأكد من رغبتك في إنهاء الاختبار وتسليم إجاباتك الآن؟`;
+                } else {
+                    msgEl.textContent = 'لقد أجبت على جميع الأسئلة بنجاح. هل ترغب في تسليم الاختبار وعرض النتيجة والتقرير؟';
+                }
+                document.getElementById('modal-finish-confirm').showModal();
+            }
+
+            function closeFinishConfirmModal() {
+                const dlg = document.getElementById('modal-finish-confirm');
+                if (dlg && dlg.open) dlg.close();
+            }
+
+            // --- تصحيح الاختبار وحفظ التقرير ---
+            async function submitExam() {
+                if (examState.isSubmitted) return;
+                examState.isSubmitted = true;
+                if (examState.timerInterval) clearInterval(examState.timerInterval);
+
+                closeFinishConfirmModal();
+                showTimer(false);
+
+                const isTeacherDashboardOpen = !document.getElementById('view-teacher-dashboard').classList.contains('hidden');
+                if (!isTeacherDashboardOpen) {
+                    showOnlyView('view-student-result');
+                }
+
+                let score = 0;
+                const mistakesList = [];
+
+                QUESTIONS.forEach((q, idx) => {
+                    const chosenIdx = examState.answers[idx];
+                    const isCorrect = chosenIdx === q.correctIndex;
+                    if (isCorrect) {
+                        score++;
+                    } else {
+                        mistakesList.push({
+                            questionNumber: q.id,
+                            type: q.type,
+                            prompt: q.prompt,
+                            stimulus: q.type === 'find_code' ? q.targetOutput : q.code,
+                            studentChoice: chosenIdx !== null ? q.options[chosenIdx] : 'لم يتم اختيار إجابة (انتهى الوقت)',
+                            correctChoice: q.options[q.correctIndex],
+                            explanation: q.explanation
+                        });
+                    }
+                });
+
+                const total = QUESTIONS.length;
+                const percentage = Math.round((score / total) * 100);
+                const elapsedSec = Math.max(1, Math.floor((Date.now() - examState.examStartTime) / 1000));
+                const mins = Math.floor(elapsedSec / 60);
+                const secs = elapsedSec % 60;
+                const timeTakenStr = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+                let gradeLabel = 'يحتاج إلى مراجعة';
+                if (percentage >= 90) gradeLabel = 'ممتاز (اجتياز بامتياز)';
+                else if (percentage >= 80) gradeLabel = 'جيد جداً (اجتياز)';
+                else if (percentage >= 65) gradeLabel = 'جيد (اجتياز)';
+                else if (percentage >= 50) gradeLabel = 'مقبول';
+
+                document.getElementById('res-student-name').textContent = examState.studentName;
+                document.getElementById('res-student-group').textContent = `الصف / المجموعة: ${examState.studentGroup}`;
+                document.getElementById('res-score-text').textContent = `${score} / ${total}`;
+                document.getElementById('res-percent-badge').textContent = `${percentage}%`;
+                document.getElementById('res-correct-count').textContent = score;
+                document.getElementById('res-wrong-count').textContent = total - score;
+                document.getElementById('res-time-taken').textContent = timeTakenStr;
+                document.getElementById('res-grade-label').textContent = gradeLabel;
+
+                filterReview('all');
+
+                const now = new Date();
+                const dateStr = now.toLocaleDateString('ar-EG') + ' ' + now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+
+                const reportPayload = {
+                    studentName: examState.studentName,
+                    studentGroup: examState.studentGroup,
+                    score,
+                    total,
+                    percentage,
+                    wrongCount: total - score,
+                    timeTaken: timeTakenStr,
+                    dateFormatted: dateStr,
+                    timestamp: Date.now(),
+                    mistakes: mistakesList
+                };
+
+                await saveReport(reportPayload);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // --- عرض مراجعة الأسئلة للطالب ---
+            function filterReview(mode) {
+                const allBtn = document.getElementById('rev-filter-all');
+                const wrongBtn = document.getElementById('rev-filter-wrong');
+                if (mode === 'all') {
+                    allBtn.className = 'text-xs font-bold px-3 py-1.5 rounded-lg bg-sprix-navy text-white';
+                    wrongBtn.className = 'text-xs font-bold px-3 py-1.5 rounded-lg bg-red-50 text-red-700 border border-red-200';
+                } else {
+                    wrongBtn.className = 'text-xs font-bold px-3 py-1.5 rounded-lg bg-red-600 text-white';
+                    allBtn.className = 'text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700';
+                }
+                renderStudentReviewList(mode);
+            }
+
+            function renderStudentReviewList(mode) {
+                const container = document.getElementById('student-review-list');
+                const items = [];
+
+                QUESTIONS.forEach((q, idx) => {
+                    const chosenIdx = examState.answers[idx];
+                    const isCorrect = chosenIdx === q.correctIndex;
+                    if (mode === 'wrong' && isCorrect) return;
+
+                    const item = document.createElement('div');
+                    item.className = `rounded-xl border p-4 ${isCorrect ? 'border-emerald-200 bg-emerald-50/30' : 'border-red-200 bg-red-50/30'}`;
+
+                    const isCodeOption = q.type === 'find_code';
+                    const studentChoiceText = chosenIdx !== null ? q.options[chosenIdx] : 'لم تتم الإجابة (انتهى الوقت)';
+                    const correctChoiceText = q.options[q.correctIndex];
+
+                    item.innerHTML = `
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="font-bold text-sm text-sprix-navy">السؤال ${q.id}: ${escapeHtml(q.prompt)}</span>
+                            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">
+                                ${isCorrect ? '✓ إجابة صحيحة' : '✕ إجابة خاطئة'}
+                            </span>
+                        </div>
+                        ${q.code ? `<pre class="code-block bg-slate-900 text-emerald-300 text-xs p-3 rounded-lg mb-3 overflow-x-auto">${escapeHtml(q.code)}</pre>` : ''}
+                        ${q.targetOutput ? `<div class="bg-white border border-slate-200 text-xs p-2.5 rounded-lg mb-3 font-bold">المخرج المطلوب:<pre class="code-block text-sprix-accent whitespace-pre-wrap mt-1">${escapeHtml(q.targetOutput)}</pre></div>` : ''}
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                            <div class="p-3 rounded-lg border ${isCorrect ? 'bg-emerald-50 border-emerald-300' : 'bg-red-50 border-red-300'}">
+                                <span class="block font-bold mb-1 ${isCorrect ? 'text-emerald-800' : 'text-red-800'}">إجابتك:</span>
+                                <pre class="${isCodeOption && chosenIdx !== null ? 'code-block' : 'font-sans font-semibold'} whitespace-pre-wrap">${escapeHtml(studentChoiceText)}</pre>
+                            </div>
+                            <div class="p-3 rounded-lg border bg-emerald-50 border-emerald-300">
+                                <span class="block font-bold text-emerald-800 mb-1">الإجابة الصحيحة:</span>
+                                <pre class="${isCodeOption ? 'code-block' : 'font-sans font-semibold'} whitespace-pre-wrap">${escapeHtml(correctChoiceText)}</pre>
+                            </div>
+                        </div>
+
+                        <div class="mt-3 bg-white border border-blue-100 rounded-lg p-2.5 text-xs text-slate-700">
+                            <strong class="text-sprix-accent">شرح الكود:</strong> ${escapeHtml(q.explanation)}
+                        </div>
+                    `;
+                    items.push(item);
+                });
+
+                if (items.length === 0) {
+                    const empty = document.createElement('div');
+                    empty.className = 'text-center py-8 text-emerald-700 font-bold';
+                    empty.textContent = 'ممتاز! لا توجد أي أخطاء لديك في الاختبار 🎉';
+                    container.replaceChildren(empty);
+                } else {
+                    container.replaceChildren(...items);
+                }
+            }
+
+            function resetToLogin() {
+                if (examState.timerInterval) clearInterval(examState.timerInterval);
+                examState = createInitialExamState();
+                document.getElementById('student-name').value = '';
+                document.getElementById('student-group').value = '';
+                showTimer(false);
+                showOnlyView('view-login');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // --- لوحة تقارير المعلم ---
+            function openTeacherLoginModal() {
+                const input = document.getElementById('teacher-pin-input');
+                input.value = '';
+                document.getElementById('modal-teacher-pin').showModal();
+                input.focus();
+            }
+
+            function closeTeacherLoginModal() {
+                const dlg = document.getElementById('modal-teacher-pin');
+                if (dlg && dlg.open) dlg.close();
+            }
+
+            function verifyTeacherPin() {
+                const pin = document.getElementById('teacher-pin-input').value.trim();
+                if (pin === TEACHER_PIN) {
+                    closeTeacherLoginModal();
+                    showTimer(false);
+                    showOnlyView('view-teacher-dashboard');
+                    document.getElementById('teacher-student-detail-panel').classList.add('hidden');
+                    renderTeacherTable(getCachedReports());
+                } else {
+                    showToast('رمز المرور غير صحيح! يرجى المحاولة مرة أخرى.', 'error');
+                    document.getElementById('teacher-pin-input').select();
+                }
+            }
+
+            function closeTeacherDashboard() {
+                document.getElementById('teacher-student-detail-panel').classList.add('hidden');
+                if (examState.isSubmitted) {
+                    showOnlyView('view-student-result');
+                } else if (examState.studentName && !examState.isSubmitted) {
+                    showOnlyView('view-exam');
+                    showTimer(true);
+                } else {
+                    showOnlyView('view-login');
+                }
+            }
+
+            function renderTeacherTable(reports) {
+                const tbody = document.getElementById('teacher-students-tbody');
+                if (!tbody) return;
+
+                document.getElementById('stat-total-students').textContent = reports.length;
+
+                if (reports.length === 0) {
+                    document.getElementById('stat-avg-score').textContent = '0%';
+                    document.getElementById('stat-max-score').textContent = `0 / ${QUESTIONS.length}`;
+                    document.getElementById('stat-hardest-q').textContent = '-';
+                    tbody.innerHTML = '<tr><td colspan="9" class="py-8 text-center text-slate-500">لا توجد محاولات مسجلة من الطلاب حتى الآن. شارك رابط الاختبار مع طلابك!</td></tr>';
+                    return;
+                }
+
+                let sumPercent = 0;
+                let maxScore = 0;
+                const mistakeFreq = {};
+
+                reports.forEach((r) => {
+                    sumPercent += (r.percentage || 0);
+                    if ((r.score || 0) > maxScore) maxScore = r.score;
+                    if (Array.isArray(r.mistakes)) {
+                        r.mistakes.forEach((m) => {
+                            mistakeFreq[m.questionNumber] = (mistakeFreq[m.questionNumber] || 0) + 1;
+                        });
+                    }
+                });
+
+                document.getElementById('stat-avg-score').textContent = `${Math.round(sumPercent / reports.length)}%`;
+                document.getElementById('stat-max-score').textContent = `${maxScore} / ${QUESTIONS.length}`;
+
+                let hardestQ = '-';
+                let maxWrongCount = 0;
+                Object.entries(mistakeFreq).forEach(([qNum, count]) => {
+                    if (count > maxWrongCount) {
+                        maxWrongCount = count;
+                        hardestQ = `سؤال ${qNum} (${count} أخطاء)`;
+                    }
+                });
+                document.getElementById('stat-hardest-q').textContent = hardestQ;
+
+                const rows = reports.map((rep, idx) => {
+                    const tr = document.createElement('tr');
+                    tr.className = 'hover:bg-blue-50/50 transition';
+                    const badgeColor = rep.percentage >= 80
+                        ? 'bg-emerald-100 text-emerald-800'
+                        : (rep.percentage >= 50 ? 'bg-amber-100 text-amber-800' : 'bg-red-100 text-red-800');
+
+                    tr.innerHTML = `
+                        <td class="py-3 px-4 font-bold text-slate-500">${idx + 1}</td>
+                        <td class="py-3 px-4 font-bold text-sprix-navy">${escapeHtml(rep.studentName || '')}</td>
+                        <td class="py-3 px-4 text-slate-600 text-xs">${escapeHtml(rep.studentGroup || '')}</td>
+                        <td class="py-3 px-4 font-extrabold text-slate-800">${rep.score} / ${rep.total}</td>
+                        <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold ${badgeColor}">${rep.percentage}%</span></td>
+                        <td class="py-3 px-4 font-bold text-red-600">${rep.wrongCount ?? (rep.mistakes ? rep.mistakes.length : 0)}</td>
+                        <td class="py-3 px-4 font-mono text-xs text-slate-600">${escapeHtml(rep.timeTaken || '-')}</td>
+                        <td class="py-3 px-4 text-xs text-slate-500">${escapeHtml(rep.dateFormatted || '-')}</td>
+                        <td class="py-3 px-4 no-print"></td>
+                    `;
+                    const actionBtn = document.createElement('button');
+                    actionBtn.type = 'button';
+                    actionBtn.className = 'bg-sprix-accent hover:bg-sprix-blue text-white text-xs font-bold px-3 py-1.5 rounded-lg transition';
+                    actionBtn.textContent = 'عرض الأخطاء';
+                    actionBtn.addEventListener('click', () => inspectStudentMistakes(idx));
+                    tr.lastElementChild.appendChild(actionBtn);
+                    return tr;
+                });
+
+                tbody.replaceChildren(...rows);
+            }
+
+            // --- عرض تقرير أخطاء طالب محدد للمعلم ---
+            function inspectStudentMistakes(reportIdx) {
+                const reports = getCachedReports();
+                const rep = reports[reportIdx];
+                if (!rep) return;
+
+                const panel = document.getElementById('teacher-student-detail-panel');
+                const titleEl = document.getElementById('detail-student-title');
+                const metaEl = document.getElementById('detail-student-meta');
+                const container = document.getElementById('detail-mistakes-container');
+
+                titleEl.textContent = `تقرير أخطاء الطالب: ${rep.studentName}`;
+                metaEl.textContent = `الصف/المجموعة: ${rep.studentGroup} | الدرجة: ${rep.score}/${rep.total} (${rep.percentage}%) | الزمن: ${rep.timeTaken}`;
+
+                if (!rep.mistakes || rep.mistakes.length === 0) {
+                    const perfect = document.createElement('div');
+                    perfect.className = 'p-6 text-center bg-emerald-50 text-emerald-800 font-bold rounded-xl';
+                    perfect.textContent = 'حصل هذا الطالب على الدرجة النهائية دون أي أخطاء! 🏆';
+                    container.replaceChildren(perfect);
+                } else {
+                    const cards = rep.mistakes.map((m) => {
+                        const card = document.createElement('div');
+                        card.className = 'p-4 rounded-xl border border-red-200 bg-red-50/30 space-y-2 text-xs';
+                        const stimulusHtml = m.stimulus
+                            ? `<pre class="code-block bg-slate-900 text-emerald-300 p-2.5 rounded-lg overflow-x-auto whitespace-pre-wrap">${escapeHtml(m.stimulus)}</pre>`
+                            : '';
+                        card.innerHTML = `
+                            <div class="font-bold text-sm text-sprix-navy">السؤال رقم (${m.questionNumber}): ${escapeHtml(m.prompt)}</div>
+                            ${stimulusHtml}
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                <div class="bg-red-50 border border-red-300 p-2.5 rounded-lg">
+                                    <span class="block font-bold text-red-800 mb-1">إجابة الطالب الخاطئة:</span>
+                                    <pre class="code-block whitespace-pre-wrap text-slate-800">${escapeHtml(m.studentChoice)}</pre>
+                                </div>
+                                <div class="bg-emerald-50 border border-emerald-300 p-2.5 rounded-lg">
+                                    <span class="block font-bold text-emerald-800 mb-1">الإجابة الصحيحة:</span>
+                                    <pre class="code-block whitespace-pre-wrap text-slate-800">${escapeHtml(m.correctChoice)}</pre>
+                                </div>
+                            </div>
+                            <div class="text-slate-700 bg-white p-2 rounded border border-slate-200">
+                                <strong>التفسير البرمجي:</strong> ${escapeHtml(m.explanation)}
+                            </div>
+                        `;
+                        return card;
+                    });
+                    container.replaceChildren(...cards);
+                }
+
+                panel.classList.remove('hidden');
+                panel.scrollIntoView({ behavior: 'smooth' });
+            }
+
+            // --- تصدير التقرير بصيغة CSV تدعم اللغة العربية في Excel ---
+            function csvSafeCell(value) {
+                const str = String(value ?? '');
+                const neutralized = /^[=+\-@\t\r]/.test(str) ? `'${str}` : str;
+                return `"${neutralized.replace(/"/g, '""')}"`;
+            }
+
+            function exportReportsCSV() {
+                const reports = getCachedReports();
+                if (!reports || reports.length === 0) {
+                    showToast('لا توجد بيانات لتصديرها حالياً.', 'warning');
+                    return;
+                }
+
+                let csvContent = '\uFEFF';
+                csvContent += 'اسم الطالب,الصف / المجموعة,الدرجة,الدرجة النهائية,النسبة المئوية,عدد الأخطاء,أرقام الأسئلة الخاطئة,الزمن المستغرق,التاريخ\n';
+
+                reports.forEach((r) => {
+                    const wrongNums = (r.mistakes || []).map((m) => `س${m.questionNumber}`).join(' - ') || 'لا يوجد';
+                    const row = [
+                        csvSafeCell(r.studentName || ''),
+                        csvSafeCell(r.studentGroup || ''),
+                        r.score,
+                        r.total,
+                        `${r.percentage}%`,
+                        r.wrongCount ?? (r.mistakes ? r.mistakes.length : 0),
+                        csvSafeCell(wrongNums),
+                        csvSafeCell(r.timeTaken || ''),
+                        csvSafeCell(r.dateFormatted || '')
+                    ];
+                    csvContent += row.join(',') + '\n';
+                });
+
+                const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `تقرير_اختبار_TOFAS_QUREO_${new Date().toISOString().slice(0, 10)}.csv`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('تم تحميل ملف التقرير (Excel CSV) بنجاح.', 'success');
+            }
+
+            function clearLocalReports() {
+                allReportsCache = [];
+                saveLocalReports([]);
+                document.getElementById('teacher-student-detail-panel').classList.add('hidden');
+                renderTeacherTable([]);
+                const dlg = document.getElementById('modal-clear-confirm');
+                if (dlg && dlg.open) dlg.close();
+                showToast('تم مسح السجل المحلي بنجاح.', 'success');
+            }
+
+            function escapeHtml(text) {
+                if (text === null || text === undefined) return '';
+                return String(text)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#039;');
+            }
+
+            // --- Fallback لـ closedby="any" في المتصفحات غير الداعمة (مثل Safari) ---
+            function initDialogBackdropFallback() {
+                if ('closedBy' in HTMLDialogElement.prototype) return;
+                const outside = (e, dialog) => {
+                    const r = dialog.getBoundingClientRect();
+                    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+                };
+                for (const dialog of document.querySelectorAll('dialog[closedby="any"]')) {
+                    let pressedOutside = false;
+                    dialog.addEventListener('pointerdown', (e) => {
+                        pressedOutside = outside(e, dialog);
+                    });
+                    dialog.addEventListener('pointerup', (e) => {
+                        if (pressedOutside && outside(e, dialog)) dialog.close();
+                    });
+                }
+            }
+
+            // --- ربط الأحداث وتهيئة الصفحة ---
+            function bindEvents() {
+                document.getElementById('login-form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    startExam();
+                });
+                document.getElementById('btn-copy-link').addEventListener('click', copyExamLink);
+                document.getElementById('btn-open-teacher').addEventListener('click', openTeacherLoginModal);
+                document.getElementById('btn-finish-exam').addEventListener('click', openFinishConfirmModal);
+                document.getElementById('btn-flag').addEventListener('click', toggleFlagQuestion);
+                document.getElementById('btn-prev').addEventListener('click', prevQuestion);
+                document.getElementById('btn-next').addEventListener('click', nextQuestion);
+                document.getElementById('btn-confirm-submit').addEventListener('click', () => submitExam(false));
+                document.getElementById('btn-print-result').addEventListener('click', () => window.print());
+                document.getElementById('btn-reset-login').addEventListener('click', resetToLogin);
+                document.getElementById('rev-filter-all').addEventListener('click', () => filterReview('all'));
+                document.getElementById('rev-filter-wrong').addEventListener('click', () => filterReview('wrong'));
+                document.getElementById('btn-export-csv').addEventListener('click', exportReportsCSV);
+                document.getElementById('btn-print-teacher').addEventListener('click', () => window.print());
+                document.getElementById('btn-clear-reports').addEventListener('click', () => {
+                    document.getElementById('modal-clear-confirm').showModal();
+                });
+                document.getElementById('btn-confirm-clear').addEventListener('click', clearLocalReports);
+                document.getElementById('btn-close-teacher').addEventListener('click', closeTeacherDashboard);
+                document.getElementById('btn-close-detail').addEventListener('click', () => {
+                    document.getElementById('teacher-student-detail-panel').classList.add('hidden');
+                });
+                document.getElementById('teacher-pin-form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    verifyTeacherPin();
+                });
+                document.getElementById('btn-cancel-pin').addEventListener('click', closeTeacherLoginModal);
+            }
+
+            bindEvents();
+            initDialogBackdropFallback();
+            renderTeacherTable(getCachedReports());
+            initFirebaseIfConfigured();
+        })();
+    </script>
+</body>
+</html>
